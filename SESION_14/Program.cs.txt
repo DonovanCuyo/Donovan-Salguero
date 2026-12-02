@@ -65,6 +65,8 @@ class Program
         actual = cabeza;
 
         Console.WriteLine("\n===== INVENTARIO ACTUALIZADO =====");
+        
+        decimal totalActualizado = 0;
 
         while (actual != null)
         {
@@ -75,8 +77,13 @@ class Program
                 actual.Cantidad
             );
 
+            totalActualizado += actual.Precio * actual.Cantidad;
+
             actual = actual.Siguiente;
+            
         }
+
+        Console.WriteLine("\nNuevo total del inventario: $" + totalActualizado);
 
         Console.WriteLine("\nSe agrego correctamente el sexto producto.");
     }
